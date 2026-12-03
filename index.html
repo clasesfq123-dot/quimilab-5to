@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuimiLab 5° - Nomenclatura y Formulación Inorgánica (Offline)</title>
+    <style>
+        /* =========================================================
+           ESTILOS 100% OFFLINE (SIN DEPENDENCIAS EXTERNAS NI CDN)
+        ========================================================= */
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --indigo: #4f46e5;
+            --emerald: #059669;
+            --emerald-bg: #ecfdf5;
+            --emerald-border: #6ee7b7;
+            --rose: #e11d48;
+            --rose-bg: #fff1f2;
+            --rose-border: #fda4af;
+            --amber: #d97706;
+            --amber-bg: #fffbeb;
+            --purple: #7e22ce;
+            --purple-bg: #faf5ff;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        sub {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            bottom: -0.25em;
+            font-weight: 800;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Animaciones */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .shake { animation: shakeAnim 0.38s ease-in-out; }
+
+        /* Header */
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: var(--shadow-md);
+        }
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            background: linear-gradient(135deg, #38bdf8, #4f46e5);
+            padding: 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.1;
+        }
+        .badge-grade {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(14, 165, 233, 0.2);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .brand-sub {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .btn-sound {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .btn-sound:hover { background: #334155; }
+
+        /* Contenedor principal */
+        main {
+            max-width: 840px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+            flex-grow: 1;
+        }
+
+        /* Tarjetas generales */
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        /* Pantalla Inicio */
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #1e1b4b 100%);
+            color: #ffffff;
+            padding: 26px 24px;
+            position: relative;
+        }
+        .hero-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #6ee7b7;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+        .hero-banner h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .hero-banner p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            max-width: 640px;
+        }
+
+        .form-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .error-banner {
+            background: var(--rose-bg);
+            border-left: 4px solid var(--rose);
+            color: #881337;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media (min-width: 640px) {
+            .form-grid { grid-template-columns: 2fr 1fr; }
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .req { color: var(--rose); }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 2px solid var(--border-light);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        /* Selector de modalidades */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .modes-grid { grid-template-columns: repeat(2, 1fr); }
+            .mode-full { grid-column: span 2; }
+        }
+
+        .mode-card {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 2px solid var(--border-light);
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+        .mode-card:hover { border-color: #7dd3fc; }
+        .mode-card.selected {
+            border-color: var(--primary);
+            background: #f0f9ff;
+            box-shadow: var(--shadow-sm);
+        }
+        .mode-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            display: block;
+        }
+        .mode-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .mode-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .check-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            border: 2px solid var(--border-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            color: transparent;
+        }
+        .mode-card.selected .check-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .form-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .checkbox-label input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #ffffff;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 16px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+            transition: transform 0.15s, opacity 0.15s;
+            font-family: inherit;
+        }
+        .btn-primary:hover { opacity: 0.95; }
+        .btn-primary:active { transform: scale(0.98); }
+
+        /* =========================================================
+           PANTALLA DE JUEGO (HUD Y EJERCICIOS)
+        ========================================================= */
+        .hud-bar {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .hud-student {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hud-avatar {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 8px 10px;
+            border-radius: 12px;
+        }
+        .hud-metrics {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .metric-pill {
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .metric-pill.score-pill {
+            background: #f0f9ff;
+            border-color: #bae6fd;
+        }
+        .metric-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            line-height: 1;
+        }
+        .metric-val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        /* Barra de progreso */
+        .progress-wrap { margin-bottom: 18px; }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #4f46e5);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Tarjeta de pregunta */
+        .q-header {
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cat-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .cat-OXIDOS { background: #fef3c7; color: #92400e; }
+        .cat-ANHIDRIDOS { background: #f3e8ff; color: #6b21a8; }
+        .cat-HIDROXIDOS { background: #d1fae5; color: #065f46; }
+        .cat-ACIDOS { background: #ffe4e6; color: #9f1239; }
+
+        .q-body { padding: 22px 20px; }
+        .q-instruction {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+        .prompt-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 22px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        .prompt-system {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7dd3fc;
+            margin-bottom: 6px;
+        }
+        .prompt-main {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            padding: 4px 0;
+        }
+        .prompt-hint {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        /* Opciones múltiples */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .options-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .option-btn {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 2px solid var(--border-light);
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .option-btn.opt-correct {
+            border-color: var(--emerald);
+            background: var(--emerald-bg);
+        }
+        .option-btn.opt-correct .option-letter {
+            background: var(--emerald);
+            color: #ffffff;
+        }
+        .option-btn.opt-wrong {
+            border-color: var(--rose);
+            background: var(--rose-bg);
+        }
+        .option-btn.opt-wrong .option-letter {
+            background: var(--rose);
+            color: #ffffff;
+        }
+        .option-btn.opt-dim { opacity: 0.5; }
+
+        /* Constructor de fórmulas */
+        .builder-visor {
+            background: var(--bg-subtle);
+            border: 2px dashed var(--border-medium);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .builder-visor.valid { border-style: solid; border-color: var(--emerald); background: var(--emerald-bg); }
+        .builder-visor.invalid { border-style: solid; border-color: var(--rose); background: var(--rose-bg); }
+        .builder-screen {
+            flex-grow: 1;
+            text-align: center;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+        .builder-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .btn-mini {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-back { background: #e2e8f0; color: #334155; }
+        .btn-clear { background: #ffe4e6; color: #be123c; }
+
+        .tokens-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .token-btn {
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--border-medium);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            font-family: inherit;
+            transition: transform 0.1s, background 0.15s;
+        }
+        .token-btn.num-token {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            color: #3730a3;
+        }
+        .token-btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        .token-btn:active:not(:disabled) { transform: scale(0.93); }
+
+        /* Retroalimentación pedagógica */
+        .feedback-box {
+            margin-top: 20px;
+            border-radius: 18px;
+            padding: 18px;
+            border: 2px solid;
+        }
+        .feedback-box.fb-ok {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: #064e3b;
+        }
+        .feedback-box.fb-err {
+            background: var(--rose-bg);
+            border-color: var(--rose-border);
+            color: #881337;
+        }
+        .fb-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .fb-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .fb-ok .fb-icon { background: var(--emerald); }
+        .fb-err .fb-icon { background: var(--rose); }
+        .fb-actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-next {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* =========================================================
+           PANTALLA FINAL: BOLETA / COMPROBANTE PARA CAPTURA DE PANTALLA
+        ========================================================= */
+        .receipt-card {
+            background: #ffffff;
+            border-radius: 26px;
+            border: 2px solid #cbd5e1;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+        .receipt-top {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #ffffff;
+            padding: 24px;
+            text-align: center;
+            border-bottom: 4px solid #0ea5e9;
+        }
+        .receipt-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .receipt-top h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+        .receipt-body {
+            padding: 24px;
+        }
+
+        /* Bloque de Nota Principal sobre 100 */
+        .grade-showcase {
+            background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+            border: 2px solid #bae6fd;
+            border-radius: 22px;
+            padding: 22px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .grade-caption {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #0369a1;
+        }
+        .grade-big {
+            font-size: 3.4rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin: 6px 0;
+            color: #0f172a;
+        }
+        .grade-big span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .grade-status {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .status-excelente { background: #d1fae5; color: #065f46; }
+        .status-aprobado { background: #e0f2fe; color: #075985; }
+        .status-proceso { background: #ffe4e6; color: #9f1239; }
+
+        /* Tabla de datos del estudiante para la captura */
+        .student-receipt-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 540px) {
+            .student-receipt-grid { grid-template-columns: repeat(2, 1fr); }
+            .span-2 { grid-column: span 2; }
+        }
+        .info-item {
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .info-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+        }
+        .info-value {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* Desglose por tema */
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 540px) {
+            .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .bd-item {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+        }
+        .bd-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .bd-bar {
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bd-fill {
+            height: 100%;
+            background: #0284c7;
+            border-radius: 999px;
+        }
+
+        .screenshot-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: #fefce8;
+            border: 1px solid #fde047;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .receipt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            padding: 13px 20px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            flex: 1;
+            min-width: 180px;
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        /* Modal de confirmación */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+        }
+        .modal-btns {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6m-4 0v5.172a2 2 0 0 1-.586 1.414l-4.828 4.828A2 2 0 0 0 5 15.828V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.172a2 2 0 0 0-.586-1.414l-4.828-4.828A2 2 0 0 1 13 8.172V3M7 15h10"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">
+                        QuimiLab <span class="badge-grade">5° Secundaria</span>
+                    </div>
+                    <div class="brand-sub">Práctica Offline • Calificación sobre 100 pts</div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-sound" onclick="toggleSound()">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label">Sonido</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             PANTALLA 1: REGISTRO DEL ESTUDIANTE Y SELECCIÓN DE TEMA
+        ========================================================== -->
+        <section id="screen-start" class="card animate-pop">
+            <div class="hero-banner">
+                <span class="hero-pill">Modo Sin Internet (100% Offline)</span>
+                <h2>Nomenclatura y Formulación Inorgánica</h2>
+                <p>
+                    Repasa <strong>Óxidos Básicos, Anhídridos, Hidróxidos y Ácidos Oxácidos</strong>. Al finalizar obtendrás tu boleta calificada sobre <strong>100 puntos</strong> lista para tomar captura de pantalla.
+                </p>
+            </div>
+
+            <div class="form-body">
+                <div id="form-error" class="error-banner hidden">
+                    <span>⚠️</span>
+                    <span>Por favor, escribe tu nombre completo y selecciona tu curso antes de empezar.</span>
+                </div>
+
+                <div class="form-grid">
+                    <div>
+                        <label class="field-label" for="student-name">
+                            Apellidos y Nombres del Estudiante <span class="req">*</span>
+                        </label>
+                        <input type="text" id="student-name" placeholder="Ej. Mamani Quispe Camila Andrea" autocomplete="off">
+                    </div>
+                    <div>
+                        <label class="field-label" for="student-course">
+                            Curso / Paralelo <span class="req">*</span>
+                        </label>
+                        <select id="student-course">
+                            <option value="">Seleccionar...</option>
+                            <option value="5to A">5to "A"</option>
+                            <option value="5to B">5to "B"</option>
+                            <option value="5to C">5to "C"</option>
+                            <option value="5to D">5to "D"</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Elige el tema de la práctica (Calificación sobre 100 pts):</label>
+                    <div class="modes-grid">
+                        <button type="button" class="mode-card mode-full selected" data-mode="MIXTO" onclick="selectMode('MIXTO')">
+                            <div>
+                                <span class="mode-tag" style="color: #0284c7;">Evaluación Integral (10 preguntas • 10 pts c/u)</span>
+                                <div class="mode-title">🏆 Práctica General Mixta (4 Funciones)</div>
+                                <div class="mode-desc">Combina Óxidos, Anhídridos, Hidróxidos y Ácidos Oxácidos.</div>
+                            </div>
+                            <div class="check-circle">✓</div>
+                        </button>
+
+                        <button type="button" class="mode-card" data-mode="OXIDOS" onclick="selectMode('OXIDOS')">
+                            <div>
+                                <span class="mode-tag" style="color: #d97706;">Metal + O₂ (10 preguntas • 10 pts c/u)</span>
+                                <div class="mode-title">Óxidos Básicos</div>
+                                <div class="mode-desc">Tradicional, Stock y Sistemática</div>
+                            </div>
+                            <div class="check-circle">✓</div>
+                        </button>
+
+                        <button type="button" class="mode-card" data-mode="ANHIDRIDOS" onclick="selectMode('ANHIDRIDOS')">
+                            <div>
+                                <span class="mode-tag" style="color: #7e22ce;">No Metal + O₂ (10 preguntas • 10 pts c/u)</span>
+                                <div class="mode-title">Anhídridos (Óxidos Ácidos)</div>
+                                <div class="mode-desc">Prefijos hipo-oso, -oso, -ico, per-ico</div>
+                            </div>
+                            <div class="check-circle">✓</div>
+                        </button>
+
+                        <button type="button" class="mode-card" data-mode="HIDROXIDOS" onclick="selectMode('HIDROXIDOS')">
+                            <div>
+                                <span class="mode-tag" style="color: #059669;">Metal + (OH)⁻ (10 preguntas • 10 pts c/u)</span>
+                                <div class="mode-title">Hidróxidos / Bases</div>
+                                <div class="mode-desc">Uso de paréntesis y radical oxidrilo</div>
+                            </div>
+                            <div class="check-circle">✓</div>
+                        </button>
+
+                        <button type="button" class="mode-card" data-mode="ACIDOS" onclick="selectMode('ACIDOS')">
+                            <div>
+                                <span class="mode-tag" style="color: #e11d48;">H + No Metal + O (10 preguntas • 10 pts c/u)</span>
+                                <div class="mode-title">Ácidos Oxácidos</div>
+                                <div class="mode-desc">Cálculo de valencia y casos especiales</div>
+                            </div>
+                            <div class="check-circle">✓</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt-timer" checked>
+                        <span>Mostrar cronómetro durante la práctica</span>
+                    </label>
+
+                    <button type="button" class="btn-primary" onclick="startGame()">
+                        <span>Iniciar Práctica</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 2: ÁREA DE EJERCICIOS INTERACTIVOS
+        ========================================================== -->
+        <section id="screen-game" class="hidden">
+            <div class="hud-bar">
+                <div class="hud-student">
+                    <div class="hud-avatar" id="hud-course">5to A</div>
+                    <div>
+                        <span class="metric-label">Estudiante</span>
+                        <div class="metric-val" id="hud-name">Estudiante</div>
+                    </div>
+                </div>
+
+                <div class="hud-metrics">
+                    <div class="metric-pill score-pill">
+                        <span>🎯</span>
+                        <div>
+                            <span class="metric-label">Nota Actual</span>
+                            <span class="metric-val" id="hud-score">0 / 100 pts</span>
+                        </div>
+                    </div>
+                    <div class="metric-pill" id="hud-timer-box">
+                        <span>⏱️</span>
+                        <div>
+                            <span class="metric-label">Tiempo</span>
+                            <span class="metric-val" id="hud-timer">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span id="progress-label">Pregunta 1 de 10</span>
+                    <span id="progress-percent">10%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <div id="question-card" class="card animate-pop">
+                <div class="q-header">
+                    <span id="q-category-badge" class="cat-badge cat-OXIDOS">Óxido Básico</span>
+                    <span id="q-type-text" style="font-size: 0.78rem; font-weight: 700; color: #64748b;">De Fórmula a Nombre</span>
+                </div>
+
+                <div class="q-body">
+                    <p class="q-instruction" id="q-instruction">Selecciona la respuesta correcta:</p>
+
+                    <div class="prompt-box">
+                        <div class="prompt-system" id="q-system-tag">Nomenclatura Tradicional</div>
+                        <div class="prompt-main" id="q-prompt-display">Fe<sub>2</sub>O<sub>3</sub></div>
+                        <div class="prompt-hint" id="q-sub-hint">Pista</div>
+                    </div>
+
+                    <div id="interaction-area"></div>
+
+                    <div id="feedback-box" class="feedback-box hidden">
+                        <div class="fb-top">
+                            <div class="fb-icon" id="feedback-icon">✓</div>
+                            <div>
+                                <h4 id="feedback-title" style="font-size: 1rem; font-weight: 800;">¡Correcto!</h4>
+                                <p id="feedback-explanation" style="font-size: 0.88rem; margin-top: 4px;"></p>
+                            </div>
+                        </div>
+                        <div class="fb-actions">
+                            <button type="button" class="btn-next" id="btn-next" onclick="nextQuestion()">Siguiente Ejercicio ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 14px;">
+                <button type="button" onclick="confirmExitGame()" style="background: none; border: none; color: #64748b; font-size: 0.78rem; font-weight: 600; text-decoration: underline; cursor: pointer;">
+                    Cancelar práctica y volver al inicio
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PANTALLA 3: BOLETA DE CALIFICACIÓN (PARA CAPTURA DE PANTALLA)
+        ========================================================== -->
+        <section id="screen-results" class="hidden animate-pop">
+            <div class="receipt-card">
+                <div class="receipt-top">
+                    <span class="receipt-badge">Comprobante de Práctica • Química 5°</span>
+                    <h2>Resultado de Evaluación</h2>
+                </div>
+
+                <div class="receipt-body">
+                    <!-- Nota destacada sobre 100 puntos -->
+                    <div class="grade-showcase">
+                        <div class="grade-caption">Calificación Final Obtenida</div>
+                        <div class="grade-big" id="res-score-main">90 <span>/ 100 pts</span></div>
+                        <div class="grade-status status-excelente" id="res-status-badge">Excelente</div>
+                    </div>
+
+                    <!-- Datos del estudiante bien claros para la captura -->
+                    <div class="student-receipt-grid">
+                        <div class="info-item span-2">
+                            <span class="info-label">Estudiante</span>
+                            <div class="info-value" id="res-student-name">Nombre del Estudiante</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Curso / Paralelo</span>
+                            <div class="info-value" id="res-course">5to "A"</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Aciertos Logrados</span>
+                            <div class="info-value" id="res-correct">9 de 10</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tema Practicado</span>
+                            <div class="info-value" id="res-mode">Práctica General Mixta</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha y Hora</span>
+                            <div class="info-value" id="res-date">02/12/2026 20:10</div>
+                        </div>
+                    </div>
+
+                    <!-- Desglose por función química -->
+                    <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 8px;">
+                        Desglose por Función Química
+                    </div>
+                    <div class="breakdown-grid" id="res-breakdown"></div>
+
+                    <!-- Aviso para el estudiante -->
+                    <div class="screenshot-note">
+                        📸 Toma una captura de pantalla de esta boleta donde se vea tu nombre, curso y nota sobre 100 puntos para enviarla a tu docente.
+                    </div>
+
+                    <!-- Únicos botones de acción solicitados -->
+                    <div class="receipt-actions">
+                        <button type="button" class="btn-primary" onclick="retrySameStudent()">
+                            🔄 Volver a practicar
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="changeStudent()">
+                            👤 Cambiar de estudiante
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        QuimiLab 5° Secundaria • Herramienta Educativa Offline de Química Inorgánica
+    </footer>
+
+    <!-- Modal de confirmación -->
+    <div id="modal-confirm" class="modal-backdrop hidden">
+        <div class="modal-box animate-pop">
+            <h4 style="font-size: 1.05rem; font-weight: 800;">¿Cancelar la práctica actual?</h4>
+            <p style="font-size: 0.88rem; color: #475569; margin-top: 8px;">Se perderá el avance de esta ronda y volverás a la pantalla de inicio.</p>
+            <div class="modal-btns">
+                <button type="button" class="btn-mini btn-back" style="padding: 10px 16px;" onclick="closeConfirmModal()">Continuar</button>
+                <button type="button" class="btn-mini" style="padding: 10px 16px; background: #e11d48; color: #fff;" onclick="executeExitGame()">Sí, salir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           BANCO DE 52 EJERCICIOS VERIFICADOS DE QUÍMICA INORGÁNICA
+        ========================================================= */
+        const QUESTION_BANK = [
+            // 1. ÓXIDOS BÁSICOS (13)
+            {
+                id: 'ox1', category: 'OXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'Fe<sub>2</sub>O<sub>3</sub>',
+                hint: 'El Hierro (Fe) tiene valencias +2 y +3',
+                options: ['Óxido férrico', 'Óxido ferroso', 'Óxido de hierro (II)', 'Trióxido de hierro'],
+                answer: 'Óxido férrico',
+                explanation: 'El oxígeno actúa con -2. Para equilibrar 3 oxígenos (-6), los 2 átomos de Fe actúan con +3 (mayor valencia), correspondiendo el sufijo "-ico": Óxido férrico.'
+            },
+            {
+                id: 'ox2', category: 'OXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Stock',
+                prompt: 'Cu<sub>2</sub>O',
+                hint: 'El Cobre (Cu) actúa con valencias +1 y +2',
+                options: ['Óxido de cobre (I)', 'Óxido de cobre (II)', 'Óxido cúprico', 'Dióxido de cobre'],
+                answer: 'Óxido de cobre (I)',
+                explanation: 'Al intercambiar valencias, el 1 del oxígeno pasa al cobre y el 2 del cobre pasa al oxígeno (Cu₂O). En Stock se indica la valencia +1 en números romanos: Óxido de cobre (I).'
+            },
+            {
+                id: 'ox3', category: 'OXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación Directa (Tradicional)',
+                prompt: 'Óxido plúmbico',
+                hint: 'Plomo (Pb): valencias +2 y +4. ¡Simplifica subíndices pares!',
+                tokens: ['Pb', 'O', '2', '3', '4'],
+                answerRaw: 'PbO2',
+                answerDisplay: 'PbO<sub>2</sub>',
+                explanation: 'El plomo con su mayor valencia (+4) y el oxígeno (-2) forman Pb₂O₄. Como ambos subíndices son pares, se simplifican entre 2 obteniendo PbO₂.'
+            },
+            {
+                id: 'ox4', category: 'OXIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Cálculo de Valencia',
+                prompt: 'Au<sub>2</sub>O<sub>3</sub>',
+                instruction: '¿Con qué estado de oxidación actúa el Oro (Au) en este óxido básico?',
+                hint: 'La suma algebraica de cargas en un compuesto neutro es 0',
+                options: ['+3', '+1', '+2', '+6'],
+                answer: '+3',
+                explanation: 'Cada oxígeno aporta -2 (3 × -2 = -6). Para neutralizar -6 entre 2 átomos de oro, cada Au debe actuar con +3 (Óxido áurico).'
+            },
+            {
+                id: 'ox5', category: 'OXIDOS', type: 'TRUE_FALSE_ERROR',
+                systemTag: 'Verificación de Formulación',
+                prompt: 'Ca<sub>2</sub>O<sub>2</sub> = Óxido de calcio',
+                instruction: '¿Es correcta la escritura de la fórmula anterior para el óxido de calcio?',
+                hint: 'El Calcio (Ca) pertenece al grupo IIA (valencia única +2)',
+                options: ['Falso, debe simplificarse a CaO', 'Verdadero, está correctamente escrita', 'Falso, el calcio tiene valencia +1', 'Falso, es un anhídrido'],
+                answer: 'Falso, debe simplificarse a CaO',
+                explanation: 'El calcio tiene valencia +2 y el oxígeno -2. Al intercambiar queda Ca₂O₂, pero en química inorgánica los subíndices divisibles siempre deben simplificarse: CaO.'
+            },
+            {
+                id: 'ox6', category: 'OXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación Directa (Stock)',
+                prompt: 'Óxido de aluminio',
+                hint: 'Aluminio (Al): valencia única +3 | Oxígeno (O): -2',
+                tokens: ['Al', 'O', '2', '3', '4'],
+                answerRaw: 'Al2O3',
+                answerDisplay: 'Al<sub>2</sub>O<sub>3</sub>',
+                explanation: 'El aluminio (+3) y el oxígeno (-2) intercambian sus valencias sin posibilidad de simplificación, resultando en Al₂O₃.'
+            },
+            {
+                id: 'ox7', category: 'OXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Sistemática (IUPAC)',
+                prompt: 'FeO',
+                hint: 'Usa prefijos griegos de cantidad (mono-, di-, tri-...)',
+                options: ['Monóxido de hierro', 'Óxido ferroso', 'Óxido de hierro (III)', 'Dióxido de hierro'],
+                answer: 'Monóxido de hierro',
+                explanation: 'En la nomenclatura sistemática IUPAC se leen los subíndices de derecha a izquierda con prefijos: 1 oxígeno y 1 hierro = Monóxido de hierro.'
+            },
+            {
+                id: 'ox8', category: 'OXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación Directa (Tradicional)',
+                prompt: 'Óxido sódico',
+                hint: 'Sodio (Na): metal alcalino del grupo IA (valencia +1)',
+                tokens: ['Na', 'O', '2', '3'],
+                answerRaw: 'Na2O',
+                answerDisplay: 'Na<sub>2</sub>O',
+                explanation: 'El sodio tiene valencia +1 y el oxígeno -2. Al intercambiar valencias se obtiene Na₂O.'
+            },
+            {
+                id: 'ox9', category: 'OXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'CuO',
+                hint: 'Cobre (Cu): valencias +1 (cuproso) y +2 (cúprico)',
+                options: ['Óxido cúprico', 'Óxido cuproso', 'Óxido de cobre (I)', 'Anhídrido cúprico'],
+                answer: 'Óxido cúprico',
+                explanation: 'Como la fórmula es CuO (simplificada de Cu₂O₂), el cobre actúa con su mayor valencia (+2), recibiendo la terminación "-ico": Óxido cúprico.'
+            },
+            {
+                id: 'ox10', category: 'OXIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Estado de Oxidación',
+                prompt: 'SnO<sub>2</sub>',
+                instruction: 'Determina la valencia con la que trabaja el Estaño (Sn) en el óxido estánnico:',
+                hint: 'El oxígeno siempre trabaja con -2 en óxidos',
+                options: ['+4', '+2', '+1', '+3'],
+                answer: '+4',
+                explanation: 'Hay 2 átomos de oxígeno (2 × -2 = -4). Para que la molécula sea neutra, el estaño actúa con +4.'
+            },
+            {
+                id: 'ox11', category: 'OXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación Directa (Tradicional)',
+                prompt: 'Óxido niquélico',
+                hint: 'Níquel (Ni): valencias +2 y +3',
+                tokens: ['Ni', 'O', '2', '3', '4'],
+                answerRaw: 'Ni2O3',
+                answerDisplay: 'Ni<sub>2</sub>O<sub>3</sub>',
+                explanation: 'El sufijo "-ico" indica la mayor valencia del níquel (+3). Intercambiando con el oxígeno (-2) se obtiene Ni₂O₃.'
+            },
+            {
+                id: 'ox12', category: 'OXIDOS', type: 'TRUE_FALSE_ERROR',
+                systemTag: 'Identificación de Función',
+                prompt: 'ZnO',
+                instruction: 'El compuesto ZnO se clasifica como un anhídrido porque contiene oxígeno.',
+                hint: 'Analiza si el Zinc (Zn) es un metal o un no metal',
+                options: ['Falso, es un óxido básico (Zn es metal)', 'Verdadero, todo compuesto con O es anhídrido', 'Falso, es un hidróxido', 'Falso, es un ácido oxácido'],
+                answer: 'Falso, es un óxido básico (Zn es metal)',
+                explanation: 'El Zinc (Zn) es un elemento metálico (valencia +2). La combinación de Metal + Oxígeno siempre produce un Óxido Básico.'
+            },
+            {
+                id: 'ox13', category: 'OXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Stock',
+                prompt: 'PbO',
+                hint: 'Plomo (Pb) tiene valencias +2 y +4',
+                options: ['Óxido de plomo (II)', 'Óxido de plomo (IV)', 'Óxido plúmbico', 'Óxido de plomo (I)'],
+                answer: 'Óxido de plomo (II)',
+                explanation: 'La fórmula PbO proviene de simplificar Pb₂O₂, lo que demuestra que el plomo actúa con valencia +2: Óxido de plomo (II).'
+            },
+
+            // 2. ANHÍDRIDOS / ÓXIDOS ÁCIDOS (13)
+            {
+                id: 'an1', category: 'ANHIDRIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'SO<sub>3</sub>',
+                hint: 'Azufre (S): valencias +2 (hipo-oso), +4 (-oso), +6 (-ico)',
+                options: ['Anhídrido sulfúrico', 'Anhídrido sulfuroso', 'Anhídrido hiposulfuroso', 'Óxido sulfuroso'],
+                answer: 'Anhídrido sulfúrico',
+                explanation: 'El azufre actúa con +6 (S₂O₆ → SO₃), su máxima valencia, por lo que lleva el sufijo "-ico": Anhídrido sulfúrico.'
+            },
+            {
+                id: 'an2', category: 'ANHIDRIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Anhídridos (Tradicional)',
+                prompt: 'Anhídrido perclórico',
+                hint: 'Cloro (Cl): +1 (hipo-oso), +3 (-oso), +5 (-ico), +7 (per-ico)',
+                tokens: ['Cl', 'O', '2', '3', '5', '7'],
+                answerRaw: 'Cl2O7',
+                answerDisplay: 'Cl<sub>2</sub>O<sub>7</sub>',
+                explanation: 'El prefijo "per-" y sufijo "-ico" corresponden a la valencia +7 del cloro. Intercambiando con el oxígeno (-2) obtenemos Cl₂O₇.'
+            },
+            {
+                id: 'an3', category: 'ANHIDRIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'Cl<sub>2</sub>O',
+                hint: 'Cloro (Cl) actúa con su mínima valencia (+1)',
+                options: ['Anhídrido hipocloroso', 'Anhídrido cloroso', 'Anhídrido clórico', 'Anhídrido perclórico'],
+                answer: 'Anhídrido hipocloroso',
+                explanation: 'Con valencia +1 (la menor de cuatro valencias), se emplea el prefijo "hipo-" y el sufijo "-oso": Anhídrido hipocloroso.'
+            },
+            {
+                id: 'an4', category: 'ANHIDRIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Cálculo de Valencia en No Metales',
+                prompt: 'N<sub>2</sub>O<sub>5</sub>',
+                instruction: '¿Con qué valencia actúa el Nitrógeno (N) en este anhídrido?',
+                hint: 'Observa el subíndice del oxígeno tras el intercambio',
+                options: ['+5', '+3', '+2', '+4'],
+                answer: '+5',
+                explanation: 'En N₂O₅ el intercambio es directo: el 5 del oxígeno corresponde a la valencia +5 del nitrógeno (Anhídrido nítrico).'
+            },
+            {
+                id: 'an5', category: 'ANHIDRIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Anhídridos (Tradicional)',
+                prompt: 'Anhídrido carbónico',
+                hint: 'Carbono (C): valencias +2 y +4. ¡Simplifica si son pares!',
+                tokens: ['C', 'O', '2', '3', '4'],
+                answerRaw: 'CO2',
+                answerDisplay: 'CO<sub>2</sub>',
+                explanation: 'El carbono con +4 y el oxígeno con -2 forman C₂O₄, que al simplificarse entre 2 resulta en CO₂.'
+            },
+            {
+                id: 'an6', category: 'ANHIDRIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Sistemática (IUPAC)',
+                prompt: 'P<sub>2</sub>O<sub>5</sub>',
+                hint: 'Lee los subíndices usando prefijos numerales griegos',
+                options: ['Pentaóxido de difósforo', 'Trióxido de difósforo', 'Óxido de fósforo (III)', 'Anhídrido fosforoso'],
+                answer: 'Pentaóxido de difósforo',
+                explanation: '5 oxígenos (pentaóxido) y 2 fósforos (difósforo) = Pentaóxido de difósforo.'
+            },
+            {
+                id: 'an7', category: 'ANHIDRIDOS', type: 'TRUE_FALSE_ERROR',
+                systemTag: 'Detección de Errores',
+                prompt: 'Anhídrido sulfuroso = SO<sub>3</sub>',
+                instruction: 'Verifica si la relación entre nombre tradicional y fórmula es correcta:',
+                hint: 'Recuerda las valencias del azufre: +2, +4 y +6',
+                options: ['Falso, el anhídrido sulfuroso es SO₂', 'Verdadero, ambos corresponden a valencia +4', 'Falso, el anhídrido sulfuroso es S₂O₃', 'Verdadero, porque termina en -oso'],
+                answer: 'Falso, el anhídrido sulfuroso es SO₂',
+                explanation: 'El sufijo "-oso" en el azufre indica valencia +4 (S₂O₄ → SO₂). La fórmula SO₃ corresponde al anhídrido sulfúrico (+6).'
+            },
+            {
+                id: 'an8', category: 'ANHIDRIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Anhídridos (Tradicional)',
+                prompt: 'Anhídrido nitroso',
+                hint: 'Nitrógeno (N): +3 (nitroso) y +5 (nítrico)',
+                tokens: ['N', 'O', '2', '3', '5'],
+                answerRaw: 'N2O3',
+                answerDisplay: 'N<sub>2</sub>O<sub>3</sub>',
+                explanation: 'El nitrógeno con valencia +3 y el oxígeno con -2 intercambian valencias formando N₂O₃.'
+            },
+            {
+                id: 'an9', category: 'ANHIDRIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'Br<sub>2</sub>O<sub>5</sub>',
+                hint: 'Bromo (Br): +1, +3, +5, +7',
+                options: ['Anhídrido brómico', 'Anhídrido bromoso', 'Anhídrido perbrómico', 'Anhídrido hipobromoso'],
+                answer: 'Anhídrido brómico',
+                explanation: 'El bromo actúa con +5 (la tercera de sus 4 valencias: +1, +3, +5, +7), correspondiendo la terminación "-ico": Anhídrido brómico.'
+            },
+            {
+                id: 'an10', category: 'ANHIDRIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Estado de Oxidación',
+                prompt: 'CO',
+                instruction: '¿Con qué estado de oxidación actúa el Carbono (C) en el anhídrido carbonoso?',
+                hint: 'El oxígeno aporta -2',
+                options: ['+2', '+4', '+1', '-2'],
+                answer: '+2',
+                explanation: 'Al tener un solo átomo de O (-2) y uno de C, el carbono actúa con +2 (C₂O₂ simplificado a CO).'
+            },
+            {
+                id: 'an11', category: 'ANHIDRIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Anhídridos (Tradicional)',
+                prompt: 'Anhídrido cloroso',
+                hint: 'Cloro (Cl): +1 (hipocloroso), +3 (cloroso), +5 (clórico)',
+                tokens: ['Cl', 'O', '2', '3', '5', '7'],
+                answerRaw: 'Cl2O3',
+                answerDisplay: 'Cl<sub>2</sub>O<sub>3</sub>',
+                explanation: 'La terminación "-oso" en el cloro corresponde a la valencia +3. Al intercambiar con -2 del oxígeno se forma Cl₂O₃.'
+            },
+            {
+                id: 'an12', category: 'ANHIDRIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Stock',
+                prompt: 'SO<sub>2</sub>',
+                hint: 'Indica entre paréntesis la valencia del azufre en números romanos',
+                options: ['Óxido de azufre (IV)', 'Óxido de azufre (II)', 'Óxido de azufre (VI)', 'Anhídrido de azufre (II)'],
+                answer: 'Óxido de azufre (IV)',
+                explanation: 'En la nomenclatura Stock moderna todos los óxidos (básicos y ácidos) se nombran como "Óxido de [elemento] (valencia)". Aquí S actúa con +4.'
+            },
+            {
+                id: 'an13', category: 'ANHIDRIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Anhídridos (Tradicional)',
+                prompt: 'Anhídrido yódico',
+                hint: 'Yodo (I): +1, +3, +5, +7',
+                tokens: ['I', 'O', '2', '3', '5', '7'],
+                answerRaw: 'I2O5',
+                answerDisplay: 'I<sub>2</sub>O<sub>5</sub>',
+                explanation: 'El yodo con valencia +5 (-ico) y el oxígeno (-2) forman I₂O₅.'
+            },
+
+            // 3. HIDRÓXIDOS / BASES (13)
+            {
+                id: 'hi1', category: 'HIDROXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'Fe(OH)<sub>3</sub>',
+                hint: 'El grupo oxidrilo (OH)⁻ tiene carga neta -1',
+                options: ['Hidróxido férrico', 'Hidróxido ferroso', 'Trihidróxido de hierro (II)', 'Ácido férrico'],
+                answer: 'Hidróxido férrico',
+                explanation: 'El subíndice 3 fuera del paréntesis indica que el Hierro actúa con valencia +3 (mayor valencia), por lo que termina en "-ico": Hidróxido férrico.'
+            },
+            {
+                id: 'hi2', category: 'HIDROXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Hidróxidos',
+                prompt: 'Hidróxido de calcio',
+                hint: 'Calcio (Ca): +2 | Grupo oxidrilo (OH): -1. Usa (OH) con paréntesis.',
+                tokens: ['Ca', '(OH)', 'OH', '2', '3'],
+                answerRaw: 'Ca(OH)2',
+                answerDisplay: 'Ca(OH)<sub>2</sub>',
+                explanation: 'El calcio (+2) cede su valencia al grupo oxidrilo (OH)⁻. Como el subíndice 2 afecta a todo el radical, se escribe entre paréntesis: Ca(OH)₂.'
+            },
+            {
+                id: 'hi3', category: 'HIDROXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'NaOH',
+                hint: 'Sodio (Na) tiene valencia única +1',
+                options: ['Hidróxido de sodio (o sódico)', 'Hidróxido sódico (II)', 'Monohidróxido disódico', 'Óxido hidratado de sodio'],
+                answer: 'Hidróxido de sodio (o sódico)',
+                explanation: 'Cuando el metal tiene una sola valencia (+1), se nombra "Hidróxido de [metal]" o con terminación "-ico". No lleva paréntesis porque el subíndice es 1.'
+            },
+            {
+                id: 'hi4', category: 'HIDROXIDOS', type: 'TRUE_FALSE_ERROR',
+                systemTag: 'Corrección de Escritura Química',
+                prompt: 'Hidróxido de aluminio = AlOH<sub>3</sub>',
+                instruction: '¿Está correctamente escrita la fórmula del hidróxido de aluminio?',
+                hint: 'Observa cómo afecta el subíndice 3 al oxígeno y al hidrógeno',
+                options: ['Falso, faltan paréntesis: debe ser Al(OH)₃', 'Verdadero, el paréntesis es opcional', 'Falso, el aluminio tiene valencia +2', 'Verdadero, porque el OH vale -3'],
+                answer: 'Falso, faltan paréntesis: debe ser Al(OH)₃',
+                explanation: 'Si se escribe AlOH₃ sin paréntesis, el 3 solo multiplicaría al hidrógeno. El paréntesis es obligatorio para indicar 3 grupos oxidrilo: Al(OH)₃.'
+            },
+            {
+                id: 'hi5', category: 'HIDROXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Hidróxidos (Stock)',
+                prompt: 'Hidróxido de plomo (IV)',
+                hint: 'Plomo (Pb) con valencia +4 y grupo (OH)⁻ con -1',
+                tokens: ['Pb', '(OH)', 'OH', '2', '4'],
+                answerRaw: 'Pb(OH)4',
+                answerDisplay: 'Pb(OH)<sub>4</sub>',
+                explanation: 'La valencia +4 del plomo pasa como subíndice al grupo oxidrilo: Pb(OH)₄ (Hidróxido plúmbico).'
+            },
+            {
+                id: 'hi6', category: 'HIDROXIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Identificación de Valencia',
+                prompt: 'Cu(OH)<sub>2</sub>',
+                instruction: '¿Cuál es el estado de oxidación del Cobre (Cu) en este hidróxido?',
+                hint: 'Cada grupo (OH) tiene carga -1',
+                options: ['+2', '+1', '-2', '+3'],
+                answer: '+2',
+                explanation: 'Hay 2 grupos (OH)⁻ que suman -2. Por lo tanto, el cobre actúa con +2 (Hidróxido cúprico o de cobre (II)).'
+            },
+            {
+                id: 'hi7', category: 'HIDROXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Stock',
+                prompt: 'Fe(OH)<sub>2</sub>',
+                hint: 'Indica la valencia del hierro en números romanos',
+                options: ['Hidróxido de hierro (II)', 'Hidróxido de hierro (III)', 'Hidróxido férrico', 'Dihidróxido de dihierro'],
+                answer: 'Hidróxido de hierro (II)',
+                explanation: 'El subíndice 2 del (OH) indica que el hierro actúa con +2: Hidróxido de hierro (II) (o hidróxido ferroso).'
+            },
+            {
+                id: 'hi8', category: 'HIDROXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Hidróxidos (Tradicional)',
+                prompt: 'Hidróxido cuproso',
+                hint: 'Cobre (Cu): +1 (cuproso) y +2 (cúprico)',
+                tokens: ['Cu', '(OH)', 'OH', '2'],
+                answerRaw: 'CuOH',
+                answerDisplay: 'CuOH',
+                explanation: 'Con valencia +1 del cobre y -1 del grupo OH, no se requieren subíndices ni paréntesis: CuOH.'
+            },
+            {
+                id: 'hi9', category: 'HIDROXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Sistemática (IUPAC)',
+                prompt: 'Mg(OH)<sub>2</sub>',
+                hint: 'Usa el prefijo numérico correspondiente al subíndice del hidróxido',
+                options: ['Dihidróxido de magnesio', 'Monohidróxido de magnesio', 'Hidróxido de magnesio (IV)', 'Óxido de magnesio hidratado'],
+                answer: 'Dihidróxido de magnesio',
+                explanation: 'En nomenclatura sistemática se indica la cantidad de grupos OH: Dihidróxido de magnesio.'
+            },
+            {
+                id: 'hi10', category: 'HIDROXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Hidróxidos (Tradicional)',
+                prompt: 'Hidróxido áurico',
+                hint: 'Oro (Au): +1 (auroso) y +3 (áurico)',
+                tokens: ['Au', '(OH)', 'OH', '2', '3'],
+                answerRaw: 'Au(OH)3',
+                answerDisplay: 'Au(OH)<sub>3</sub>',
+                explanation: 'El oro con su mayor valencia (+3) se combina con 3 grupos oxidrilo: Au(OH)₃.'
+            },
+            {
+                id: 'hi11', category: 'HIDROXIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Identificación de Función Química',
+                prompt: 'KOH',
+                instruction: '¿Qué tipo de compuesto inorgánico es KOH y qué grupo funcional lo caracteriza?',
+                hint: 'Observa el anión unido al Potasio (K)',
+                options: ['Hidróxido — Grupo oxidrilo (OH)⁻', 'Ácido oxácido — Hidrógeno ácido H⁺', 'Óxido básico — Anión óxido O²⁻', 'Anhídrido — Enlace covalente'],
+                answer: 'Hidróxido — Grupo oxidrilo (OH)⁻',
+                explanation: 'Los hidróxidos (o bases) están formados por un catión metálico unido al grupo funcional oxidrilo o hidroxilo (OH)⁻.'
+            },
+            {
+                id: 'hi12', category: 'HIDROXIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'Sn(OH)<sub>2</sub>',
+                hint: 'Estaño (Sn): +2 (estannoso) y +4 (estánnico)',
+                options: ['Hidróxido estannoso', 'Hidróxido estánnico', 'Hidróxido de estaño (IV)', 'Hidróxido de estaño (I)'],
+                answer: 'Hidróxido estannoso',
+                explanation: 'El estaño actúa con su menor valencia (+2), recibiendo la terminación "-oso": Hidróxido estannoso.'
+            },
+            {
+                id: 'hi13', category: 'HIDROXIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Hidróxidos',
+                prompt: 'Hidróxido de zinc',
+                hint: 'Zinc (Zn): valencia única +2',
+                tokens: ['Zn', '(OH)', 'OH', '2', '3'],
+                answerRaw: 'Zn(OH)2',
+                answerDisplay: 'Zn(OH)<sub>2</sub>',
+                explanation: 'El zinc (+2) se une a 2 grupos oxidrilo (-1) formando Zn(OH)₂.'
+            },
+
+            // 4. ÁCIDOS OXÁCIDOS (13)
+            {
+                id: 'ac1', category: 'ACIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'H<sub>2</sub>SO<sub>4</sub>',
+                hint: 'Azufre (S) actúa con valencia +6 (SO₃ + H₂O)',
+                options: ['Ácido sulfúrico', 'Ácido sulfuroso', 'Ácido hiposulfuroso', 'Hidróxido de azufre'],
+                answer: 'Ácido sulfúrico',
+                explanation: 'Proviene de sumar Anhídrido sulfúrico (SO₃) + H₂O = H₂SO₄. El azufre actúa con su máxima valencia (+6): Ácido sulfúrico.'
+            },
+            {
+                id: 'ac2', category: 'ACIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Ácidos Oxácidos',
+                prompt: 'Ácido nítrico',
+                hint: 'Nitrógeno (+5): Anhídrido nítrico (N₂O₅) + H₂O → simplifica subíndices',
+                tokens: ['H', 'N', 'O', '2', '3', '4'],
+                answerRaw: 'HNO3',
+                answerDisplay: 'HNO<sub>3</sub>',
+                explanation: 'N₂O₅ + H₂O = H₂N₂O₆. Al simplificar todos los subíndices entre 2 se obtiene HNO₃.'
+            },
+            {
+                id: 'ac3', category: 'ACIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Cálculo de Valencia del Átomo Central',
+                prompt: 'HClO<sub>3</sub>',
+                instruction: 'Calcula el estado de oxidación del Cloro (Cl) en el ácido clórico:',
+                hint: 'H = +1 | O = -2 | Suma total = 0',
+                options: ['+5', '+3', '+7', '+1'],
+                answer: '+5',
+                explanation: '1(+1) + Cl + 3(-2) = 0 → +1 + Cl - 6 = 0 → Cl = +5. Con valencia +5 corresponde al ácido clórico.'
+            },
+            {
+                id: 'ac4', category: 'ACIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'HClO',
+                hint: 'Cloro actúa con +1 (Cl₂O + H₂O → H₂Cl₂O₂ → simplificado)',
+                options: ['Ácido hipocloroso', 'Ácido cloroso', 'Ácido clórico', 'Ácido perclórico'],
+                answer: 'Ácido hipocloroso',
+                explanation: 'En HClO el cloro tiene estado de oxidación +1 (su valencia mínima), por lo que se nombra Ácido hipocloroso.'
+            },
+            {
+                id: 'ac5', category: 'ACIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Ácidos Oxácidos',
+                prompt: 'Ácido carbónico',
+                hint: 'Carbono (+4): CO₂ + H₂O',
+                tokens: ['H', 'C', 'O', '2', '3', '4'],
+                answerRaw: 'H2CO3',
+                answerDisplay: 'H<sub>2</sub>CO<sub>3</sub>',
+                explanation: 'Sumando anhídrido carbónico (CO₂) + agua (H₂O) obtenemos directamente H₂CO₃.'
+            },
+            {
+                id: 'ac6', category: 'ACIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Nomenclatura Tradicional',
+                prompt: 'HClO<sub>4</sub>',
+                hint: 'Cloro actúa con +7 (máxima valencia)',
+                options: ['Ácido perclórico', 'Ácido clórico', 'Ácido cloroso', 'Ácido hipocloroso'],
+                answer: 'Ácido perclórico',
+                explanation: 'Cl₂O₇ + H₂O = H₂Cl₂O₈ → simplificado: HClO₄. Corresponde al Ácido perclórico (valencia +7).'
+            },
+            {
+                id: 'ac7', category: 'ACIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Cálculo de Valencia en Ácidos',
+                prompt: 'H<sub>2</sub>SO<sub>3</sub>',
+                instruction: '¿Con qué valencia actúa el Azufre (S) en el ácido sulfuroso?',
+                hint: '2(+1) + S + 3(-2) = 0',
+                options: ['+4', '+6', '+2', '+3'],
+                answer: '+4',
+                explanation: 'Los 2 hidrógenos suman +2 y los 3 oxígenos suman -6. Para neutralizar, el azufre actúa con +4 (Ácido sulfuroso).'
+            },
+            {
+                id: 'ac8', category: 'ACIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Ácidos (Caso Especial P)',
+                prompt: 'Ácido fosfórico (ortofosfórico)',
+                hint: 'Fósforo (+5) con 3 moléculas de agua: P₂O₅ + 3H₂O → simplificado',
+                tokens: ['H', 'P', 'O', '2', '3', '4'],
+                answerRaw: 'H3PO4',
+                answerDisplay: 'H<sub>3</sub>PO<sub>4</sub>',
+                explanation: 'El fósforo (+5) forma el ácido ortofosfórico (llamado comúnmente fosfórico) sumando 3 H₂O: P₂O₅ + 3H₂O = H₆P₂O₈ → H₃PO₄.'
+            },
+            {
+                id: 'ac9', category: 'ACIDOS', type: 'TRUE_FALSE_ERROR',
+                systemTag: 'Verificación de Formulación',
+                prompt: 'Ácido nitroso = HNO<sub>3</sub>',
+                instruction: 'Evalúa si la fórmula mostrada corresponde al ácido nitroso:',
+                hint: 'Nitrógeno tiene valencias +3 (nitroso) y +5 (nítrico)',
+                options: ['Falso, el ácido nitroso es HNO₂', 'Verdadero, es correcto', 'Falso, el ácido nitroso es H₂NO₂', 'Falso, el nitrógeno no forma ácidos'],
+                answer: 'Falso, el ácido nitroso es HNO₂',
+                explanation: 'El ácido nitroso proviene del anhídrido nitroso (N₂O₃ + H₂O = H₂N₂O₄ → HNO₂). HNO₃ es el ácido nítrico.'
+            },
+            {
+                id: 'ac10', category: 'ACIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Ácidos de Metales de Transición (Mn)',
+                prompt: 'HMnO<sub>4</sub>',
+                hint: 'El Manganeso (Mn) actúa con su máxima valencia no metálica (+7)',
+                options: ['Ácido permangánico', 'Ácido mangánico', 'Ácido manganoso', 'Hidróxido de manganeso'],
+                answer: 'Ácido permangánico',
+                explanation: 'En HMnO₄ el manganeso actúa con +7 (1 + 7 - 8 = 0), formando el conocido Ácido permangánico.'
+            },
+            {
+                id: 'ac11', category: 'ACIDOS', type: 'NAME_TO_FORMULA_BUILDER',
+                systemTag: 'Formulación de Ácidos Oxácidos',
+                prompt: 'Ácido cloroso',
+                hint: 'Cloro (+3): Cl₂O₃ + H₂O → simplifica subíndices',
+                tokens: ['H', 'Cl', 'O', '2', '3', '4'],
+                answerRaw: 'HClO2',
+                answerDisplay: 'HClO<sub>2</sub>',
+                explanation: 'Cl₂O₃ + H₂O = H₂Cl₂O₄. Al dividir todos los subíndices entre 2 resulta HClO₂.'
+            },
+            {
+                id: 'ac12', category: 'ACIDOS', type: 'FORMULA_TO_NAME',
+                systemTag: 'Ácidos Polihidratados / Dicromatos',
+                prompt: 'H<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>',
+                hint: '2 moléculas de CrO₃ + 1 molécula de H₂O (Cromo +6)',
+                options: ['Ácido dicrómico', 'Ácido crómico', 'Ácido cromoso', 'Ácido percrómico'],
+                answer: 'Ácido dicrómico',
+                explanation: 'Al condensar 2 anhídridos crómicos con 1 agua (2CrO₃ + H₂O) se obtiene H₂Cr₂O₇, llamado Ácido dicrómico.'
+            },
+            {
+                id: 'ac13', category: 'ACIDOS', type: 'OXIDATION_STATE',
+                systemTag: 'Identificación de Estructura',
+                prompt: 'HBrO<sub>3</sub>',
+                instruction: '¿Qué elementos y en qué orden constituyen todo ácido oxácido ternario?',
+                hint: 'Observa la fórmula HBrO₃ de izquierda a derecha',
+                options: ['Hidrógeno + No Metal + Oxígeno', 'Metal + Oxígeno + Hidrógeno', 'Hidrógeno + Metal + Oxígeno', 'No Metal + Hidrógeno + Oxígeno'],
+                answer: 'Hidrógeno + No Metal + Oxígeno',
+                explanation: 'Todo ácido oxácido ternario sigue estrictamente el orden: Hidrógeno (catión H⁺), Átomo central (No Metal) y Oxígeno.'
+            }
+        ];
+
+        /* =========================================================
+           ESTADO GLOBAL DEL JUEGO (ESCALA ESTRICTA 0 A 100 PUNTOS)
+        ========================================================= */
+        const state = {
+            studentName: '',
+            studentCourse: '',
+            selectedMode: 'MIXTO',
+            useTimer: true,
+            soundEnabled: true,
+            questions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            elapsedSeconds: 0,
+            timerInterval: null,
+            answeredCurrent: false,
+            builtTokens: [],
+            categoryStats: {
+                OXIDOS: { label: 'Óxidos Básicos', total: 0, correct: 0 },
+                ANHIDRIDOS: { label: 'Anhídridos', total: 0, correct: 0 },
+                HIDROXIDOS: { label: 'Hidróxidos', total: 0, correct: 0 },
+                ACIDOS: { label: 'Ácidos Oxácidos', total: 0, correct: 0 }
+            }
+        };
+
+        /* =========================================================
+           EFECTOS DE SONIDO NATIVOS (WEB AUDIO API - 100% OFFLINE)
+        ========================================================= */
+        let audioCtx = null;
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const playTone = (freq, startOffset, duration, wave = 'sine', vol = 0.08) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, now + startOffset);
+                    gain.gain.setValueAtTime(vol, now + startOffset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + startOffset);
+                    osc.stop(now + startOffset + duration);
+                };
+
+                if (type === 'click') {
+                    playTone(720, 0, 0.05, 'sine', 0.05);
+                } else if (type === 'correct') {
+                    playTone(523.25, 0, 0.12, 'triangle', 0.09);     // C5
+                    playTone(659.25, 0.08, 0.16, 'triangle', 0.09);  // E5
+                } else if (type === 'wrong') {
+                    playTone(220, 0, 0.18, 'sawtooth', 0.06);
+                    playTone(185, 0.12, 0.22, 'sawtooth', 0.06);
+                } else if (type === 'finish') {
+                    playTone(523.25, 0, 0.12, 'triangle', 0.09);
+                    playTone(659.25, 0.1, 0.12, 'triangle', 0.09);
+                    playTone(783.99, 0.2, 0.25, 'triangle', 0.1);
+                }
+            } catch (e) {
+                // Ignorar si el navegador bloquea audio
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = state.soundEnabled ? 'Sonido' : 'Silencio';
+        }
+
+        /* =========================================================
+           CÁLCULO DE NOTA SOBRE 100 PUNTOS MÁXIMO
+        ========================================================= */
+        function calculateGrade100(correct, total) {
+            if (!total || total <= 0) return 0;
+            const raw = (correct / total) * 100;
+            // Garantizar rango estricto 0..100
+            return Math.min(100, Math.max(0, Math.round(raw)));
+        }
+
+        /* =========================================================
+           SELECCIÓN DE MODO E INICIO DE PRÁCTICA
+        ========================================================= */
+        function selectMode(mode) {
+            playSound('click');
+            state.selectedMode = mode;
+            document.querySelectorAll('.mode-card').forEach(card => {
+                if (card.dataset.mode === mode) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const courseInput = document.getElementById('student-course').value;
+            const errorBox = document.getElementById('form-error');
+
+            if (nameInput.length < 3 || !courseInput) {
+                errorBox.classList.remove('hidden');
+                errorBox.classList.add('shake');
+                setTimeout(() => errorBox.classList.remove('shake'), 400);
+                return;
+            }
+            errorBox.classList.add('hidden');
+            playSound('click');
+
+            state.studentName = nameInput;
+            state.studentCourse = courseInput;
+            state.useTimer = document.getElementById('opt-timer').checked;
+            state.currentIndex = 0;
+            state.correctCount = 0;
+            state.elapsedSeconds = 0;
+
+            Object.keys(state.categoryStats).forEach(k => {
+                state.categoryStats[k].total = 0;
+                state.categoryStats[k].correct = 0;
+            });
+
+            // 10 preguntas exactas para que cada pregunta valga exactamente 10 puntos (10 × 10 = 100 pts)
+            if (state.selectedMode === 'MIXTO') {
+                const ox = shuffleArray(QUESTION_BANK.filter(q => q.category === 'OXIDOS')).slice(0, 3);
+                const an = shuffleArray(QUESTION_BANK.filter(q => q.category === 'ANHIDRIDOS')).slice(0, 3);
+                const hi = shuffleArray(QUESTION_BANK.filter(q => q.category === 'HIDROXIDOS')).slice(0, 2);
+                const ac = shuffleArray(QUESTION_BANK.filter(q => q.category === 'ACIDOS')).slice(0, 2);
+                state.questions = shuffleArray([...ox, ...an, ...hi, ...ac]);
+            } else {
+                state.questions = shuffleArray(QUESTION_BANK.filter(q => q.category === state.selectedMode)).slice(0, 10);
+            }
+
+            document.getElementById('hud-name').textContent = state.studentName;
+            document.getElementById('hud-course').textContent = state.studentCourse;
+            document.getElementById('hud-score').textContent = '0 / 100 pts';
+
+            const timerBox = document.getElementById('hud-timer-box');
+            if (state.useTimer) {
+                timerBox.classList.remove('hidden');
+                startTimer();
+            } else {
+                timerBox.classList.add('hidden');
+            }
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            document.getElementById('hud-timer').textContent = '00:00';
+            state.timerInterval = setInterval(() => {
+                state.elapsedSeconds++;
+                document.getElementById('hud-timer').textContent = formatTime(state.elapsedSeconds);
+            }, 1000);
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60).toString().padStart(2, '0');
+            const s = (secs % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        /* =========================================================
+           RENDERIZADO DE PREGUNTAS Y DINÁMICAS
+        ========================================================= */
+        function renderQuestion() {
+            const q = state.questions[state.currentIndex];
+            const total = state.questions.length;
+            state.answeredCurrent = false;
+            state.builtTokens = [];
+
+            const pct = Math.round(((state.currentIndex + 1) / total) * 100);
+            document.getElementById('progress-label').textContent = `Pregunta ${state.currentIndex + 1} de ${total} (10 pts c/u)`;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const badge = document.getElementById('q-category-badge');
+            const catNames = {
+                OXIDOS: 'Óxido Básico',
+                ANHIDRIDOS: 'Anhídrido (Óxido Ácido)',
+                HIDROXIDOS: 'Hidróxido / Base',
+                ACIDOS: 'Ácido Oxácido'
+            };
+            badge.textContent = catNames[q.category];
+            badge.className = `cat-badge cat-${q.category}`;
+
+            const typeLabels = {
+                FORMULA_TO_NAME: 'De Fórmula a Nombre',
+                NAME_TO_FORMULA_BUILDER: 'Constructor de Fórmulas Químicas',
+                OXIDATION_STATE: 'Valencia y Estado de Oxidación',
+                TRUE_FALSE_ERROR: 'Verificación de Formulación'
+            };
+            document.getElementById('q-type-text').textContent = typeLabels[q.type];
+
+            const defaultInstructions = {
+                FORMULA_TO_NAME: 'Selecciona el nombre correcto para la siguiente fórmula química:',
+                NAME_TO_FORMULA_BUILDER: 'Construye la fórmula química correcta tocando las fichas:',
+                OXIDATION_STATE: 'Analiza el compuesto y responde:',
+                TRUE_FALSE_ERROR: 'Evalúa la siguiente afirmación química:'
+            };
+            document.getElementById('q-instruction').textContent = q.instruction || defaultInstructions[q.type];
+            document.getElementById('q-system-tag').textContent = q.systemTag;
+            document.getElementById('q-prompt-display').innerHTML = q.prompt;
+            document.getElementById('q-sub-hint').textContent = q.hint ? `💡 Pista: ${q.hint}` : '';
+
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-pop');
+            void card.offsetWidth;
+            card.classList.add('animate-pop');
+
+            const interactionArea = document.getElementById('interaction-area');
+            if (q.type === 'NAME_TO_FORMULA_BUILDER') {
+                renderFormulaBuilder(q, interactionArea);
+            } else {
+                renderMultipleChoice(q, interactionArea);
+            }
+        }
+
+        function renderMultipleChoice(q, container) {
+            const shuffledOptions = shuffleArray(q.options);
+            const letters = ['A', 'B', 'C', 'D'];
+            let html = `<div class="options-grid">`;
+
+            shuffledOptions.forEach((opt, idx) => {
+                const safeOpt = opt.replace(/'/g, "\\'");
+                html += `
+                    <button type="button" class="option-btn" onclick="handleMultipleChoiceAnswer(this, '${safeOpt}')">
+                        <span class="option-letter">${letters[idx]}</span>
+                        <span class="option-text">${opt}</span>
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function handleMultipleChoiceAnswer(btnElement, selectedAnswer) {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+
+            const q = state.questions[state.currentIndex];
+            const isCorrect = selectedAnswer === q.answer;
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                const textSpan = btn.querySelector('.option-text').textContent;
+                if (textSpan === q.answer) {
+                    btn.classList.add('opt-correct');
+                    btn.querySelector('.option-letter').textContent = '✓';
+                } else if (btn === btnElement && !isCorrect) {
+                    btn.classList.add('opt-wrong');
+                    btn.querySelector('.option-letter').textContent = '✕';
+                } else {
+                    btn.classList.add('opt-dim');
+                }
+            });
+
+            processAnswerResult(isCorrect, q.answer);
+        }
+
+        function renderFormulaBuilder(q, container) {
+            let html = `
+                <div>
+                    <div class="builder-visor" id="builder-visor">
+                        <div style="flex-grow: 1; text-align: center;">
+                            <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: #64748b; display: block; margin-bottom: 4px;">Tu Fórmula Química</span>
+                            <div class="builder-screen" id="builder-display">
+                                <span style="color: #94a3b8; font-size: 0.92rem; font-weight: 600;">Toca las fichas de abajo para armar la fórmula...</span>
+                            </div>
+                        </div>
+                        <div class="builder-controls">
+                            <button type="button" id="btn-builder-back" class="btn-mini btn-back" onclick="builderBackspace()">⌫ Borrar</button>
+                            <button type="button" id="btn-builder-clear" class="btn-mini btn-clear" onclick="builderClear()">Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 8px; text-align: center;">
+                        Fichas disponibles (Símbolos y Subíndices):
+                    </div>
+                    <div class="tokens-row">
+            `;
+
+            q.tokens.forEach(tok => {
+                const isNumber = /^[0-9]+$/.test(tok);
+                const cls = isNumber ? 'token-btn num-token' : 'token-btn';
+                const labelHtml = isNumber ? `<sub>${tok}</sub> <span style="font-size: 0.65rem; opacity: 0.75;">(sub)</span>` : tok;
+                html += `<button type="button" class="${cls}" onclick="builderAddToken('${tok}')">${labelHtml}</button>`;
+            });
+
+            html += `
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="button" id="btn-verify-formula" class="btn-primary" onclick="verifyBuiltFormula()">
+                            <span>Verificar Fórmula</span>
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function builderAddToken(tok) {
+            if (state.answeredCurrent || state.builtTokens.length >= 10) return;
+            playSound('click');
+            state.builtTokens.push(tok);
+            updateBuilderDisplay();
+        }
+
+        function builderBackspace() {
+            if (state.answeredCurrent || state.builtTokens.length === 0) return;
+            playSound('click');
+            state.builtTokens.pop();
+            updateBuilderDisplay();
+        }
+
+        function builderClear() {
+            if (state.answeredCurrent) return;
+            playSound('click');
+            state.builtTokens = [];
+            updateBuilderDisplay();
+        }
+
+        function formatTokensToHtml(tokens) {
+            return tokens.map(t => (/^[0-9]+$/.test(t) ? `<sub>${t}</sub>` : t)).join('');
+        }
+
+        function updateBuilderDisplay() {
+            const display = document.getElementById('builder-display');
+            if (state.builtTokens.length === 0) {
+                display.innerHTML = `<span style="color: #94a3b8; font-size: 0.92rem; font-weight: 600;">Toca las fichas de abajo para armar la fórmula...</span>`;
+            } else {
+                display.innerHTML = formatTokensToHtml(state.builtTokens);
+            }
+        }
+
+        function verifyBuiltFormula() {
+            if (state.answeredCurrent) return;
+            const visor = document.getElementById('builder-visor');
+            if (state.builtTokens.length === 0) {
+                visor.classList.add('shake');
+                setTimeout(() => visor.classList.remove('shake'), 400);
+                return;
+            }
+
+            state.answeredCurrent = true;
+            const q = state.questions[state.currentIndex];
+            const userRaw = state.builtTokens.join('');
+            const userHtml = formatTokensToHtml(state.builtTokens);
+            const isCorrect = userRaw === q.answerRaw;
+
+            document.querySelectorAll('.token-btn').forEach(b => b.disabled = true);
+            document.getElementById('btn-builder-back').disabled = true;
+            document.getElementById('btn-builder-clear').disabled = true;
+            document.getElementById('btn-verify-formula').classList.add('hidden');
+
+            if (isCorrect) {
+                visor.classList.add('valid');
+            } else {
+                visor.classList.add('invalid');
+                document.getElementById('builder-display').innerHTML = `
+                    <span style="text-decoration: line-through; color: #e11d48; margin-right: 12px;">${userHtml}</span>
+                    <span style="color: #059669;">➔ ${q.answerDisplay}</span>
+                `;
+            }
+
+            processAnswerResult(isCorrect, q.answerDisplay);
+        }
+
+        function processAnswerResult(isCorrect, correctAnswerDisplay) {
+            const q = state.questions[state.currentIndex];
+            state.categoryStats[q.category].total++;
+
+            if (isCorrect) {
+                state.categoryStats[q.category].correct++;
+                state.correctCount++;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            const currentScore = calculateGrade100(state.correctCount, state.questions.length);
+            document.getElementById('hud-score').textContent = `${currentScore} / 100 pts`;
+
+            const fb = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbExp = document.getElementById('feedback-explanation');
+            const btnNext = document.getElementById('btn-next');
+
+            fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+            if (isCorrect) {
+                fb.classList.add('fb-ok');
+                fbIcon.textContent = '✓';
+                fbTitle.textContent = '¡Respuesta Correcta! (+10 pts)';
+            } else {
+                fb.classList.add('fb-err');
+                fbIcon.textContent = '✕';
+                fbTitle.innerHTML = `Incorrecto — Respuesta correcta: <u>${correctAnswerDisplay}</u>`;
+            }
+
+            fbExp.textContent = q.explanation;
+            btnNext.textContent = state.currentIndex === state.questions.length - 1
+                ? 'Ver Boleta Final (Nota / 100) ➔'
+                : 'Siguiente Ejercicio ➔';
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            state.currentIndex++;
+            if (state.currentIndex < state.questions.length) {
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        /* =========================================================
+           FINALIZACIÓN Y BOLETA PARA CAPTURA DE PANTALLA
+        ========================================================= */
+        function finishGame() {
+            clearInterval(state.timerInterval);
+            playSound('finish');
+
+            const totalQ = state.questions.length;
+            const finalScore100 = calculateGrade100(state.correctCount, totalQ);
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-BO', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' });
+
+            const modeNames = {
+                MIXTO: 'Práctica General Mixta (4 Funciones)',
+                OXIDOS: 'Óxidos Básicos',
+                ANHIDRIDOS: 'Anhídridos (Óxidos Ácidos)',
+                HIDROXIDOS: 'Hidróxidos / Bases',
+                ACIDOS: 'Ácidos Oxácidos'
+            };
+
+            document.getElementById('res-score-main').innerHTML = `${finalScore100} <span>/ 100 pts</span>`;
+            document.getElementById('res-student-name').textContent = state.studentName;
+            document.getElementById('res-course').textContent = state.studentCourse;
+            document.getElementById('res-correct').textContent = `${state.correctCount} de ${totalQ} aciertos`;
+            document.getElementById('res-mode').textContent = modeNames[state.selectedMode];
+            document.getElementById('res-date').textContent = `${dateStr} • ${timeStr}`;
+
+            const statusBadge = document.getElementById('res-status-badge');
+            statusBadge.className = 'grade-status';
+            if (finalScore100 >= 85) {
+                statusBadge.classList.add('status-excelente');
+                statusBadge.textContent = '★ Excelente Desempeño';
+            } else if (finalScore100 >= 51) {
+                statusBadge.classList.add('status-aprobado');
+                statusBadge.textContent = '✓ Aprobado';
+            } else {
+                statusBadge.classList.add('status-proceso');
+                statusBadge.textContent = '↻ En Proceso (Requiere Repaso)';
+            }
+
+            const bdContainer = document.getElementById('res-breakdown');
+            bdContainer.innerHTML = '';
+            Object.keys(state.categoryStats).forEach(key => {
+                const st = state.categoryStats[key];
+                if (st.total > 0) {
+                    const pct = Math.round((st.correct / st.total) * 100);
+                    bdContainer.innerHTML += `
+                        <div class="bd-item">
+                            <div class="bd-top">
+                                <span>${st.label}</span>
+                                <span>${st.correct}/${st.total} (${pct}%)</span>
+                            </div>
+                            <div class="bd-bar">
+                                <div class="bd-fill" style="width: ${pct}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+        }
+
+        function retrySameStudent() {
+            playSound('click');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        function changeStudent() {
+            playSound('click');
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-course').value = '';
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        function confirmExitGame() {
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function executeExitGame() {
+            closeConfirmModal();
+            clearInterval(state.timerInterval);
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
